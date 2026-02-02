@@ -1,0 +1,16 @@
+const prompt = require("prompt-sync")({ sigint: true });
+
+const destination = prompt("Masukkan destinasi perjalanan: ");
+const distance = Number(prompt("Masukkan jarak perjalanan (km): "));
+const speed = Number(prompt("Masukkan kecepatan perjalanan (km/jam): "));
+
+if (distance <= 0 || speed <= 0) {
+  console.log("Output: Jarak dan kecepatan harus lebih dari 0");
+} else {
+  const time = distance / speed;
+  console.log(
+    `Output: Waktu perjalanan yang akan kamu tempuh ke ${destination} adalah ${time.toFixed(
+      2
+    )} jam`
+  );
+}
